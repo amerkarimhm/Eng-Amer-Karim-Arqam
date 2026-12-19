@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أرقام — تحليل بيانات على ورق مربعات | Eng Amer Karim · AK125</title>
+<meta name="description" content="أرقام: الزق أرقامك واعرف المتوسط والوسيط والمنوال والانحراف المعياري، وشوف الهيستوجرام مرسوم على ورق مربعات. Eng Amer Karim · AK125">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="أرقام — تحليل بيانات | Eng Amer Karim · AK125">
+<meta property="og:description" content="إحصاء حقيقي على ورق مربعات: متوسط، وسيط، منوال، انحراف معياري، وهيستوجرام.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "sameAs": [
+    "https://github.com/amerkarim114-hab",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+  :root{
+    --cream:#f3f0e6; --paper:#fffef8; --wood:#b08a5c; --wood2:#8a663c;
+    --ink:#26313a; --muted:#6f7d88; --line:#dcd9cc; --accent:#2f6f8f; --accent2:#c9622f; --ok:#3f8f5f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.75}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+  header.top{background:linear-gradient(180deg,#fffdf6,#eef0e6);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .top .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .mark{width:38px;height:38px;border-radius:10px;background:#2f6f8f;color:#f7fbff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+  .brand h1{font-size:20px;margin:0}
+  .brand .sub{font-size:12px;color:var(--muted);margin:0}
+  nav.menu{display:flex;flex-wrap:wrap;gap:6px}
+  nav.menu a{font-size:13px;padding:6px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+  nav.menu a:hover{background:#2f6f8f;color:#fff;text-decoration:none}
+  .snd{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+  section{padding:26px 0 8px}
+  h2{font-size:19px;margin:0 0 4px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 1px 0 #e8e5d8}
+  canvas#arScene{width:100%;display:block;border-radius:12px;background:#efece0}
+  .hint{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+  textarea{font:inherit;font-size:14px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%;min-height:92px;resize:vertical;line-height:1.6}
+  .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .btn{font:inherit;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:600;background:var(--accent);color:#f7fbff}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  @media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:#f4f2e8;border:1px solid var(--line);border-radius:12px;padding:10px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .stat .v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}
+  th{background:#eef1e6;font-size:12.5px}
+  td.num{font-variant-numeric:tabular-nums}
+  #arLog{list-style:none;margin:0;padding:0;max-height:210px;overflow:auto}
+  #arLog li{font-size:13.5px;padding:7px 4px;border-bottom:1px dashed var(--line);display:flex;gap:10px}
+  #arLog li span.t{color:#8d9aa3;min-width:58px;font-variant-numeric:tabular-nums}
+  .empty{font-size:13.5px;color:var(--muted);padding:10px 4px}
+  footer.bot{border-top:1px solid var(--line);margin-top:26px;padding:18px 0 26px;background:#eef0e6}
+  footer.bot .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+  .ak{font-weight:700;color:var(--ink)}
+  .links{display:flex;gap:14px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">أ</div>
+      <div>
+        <h1>أرقام</h1>
+        <p class="sub">Eng Amer Karim · AK125</p>
+      </div>
+    </div>
+    <nav class="menu" aria-label="أقسام الموقع">
+      <a href="#arView">الورقة</a>
+      <a href="#arCalc">الحساب</a>
+      <a href="#arBins">الخانات</a>
+      <a href="#arLogWrap">السجل</a>
+    </nav>
+    <button class="snd" id="arSnd" aria-pressed="true">الصوت: شغّال</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="arView">
+    <h2>ورق مربعات على المكتب</h2>
+    <p class="lead">البيانات بتترسم هيستوجرام على ورقة مربعات على مكتب بضوء نهار — كل عمود بعدد الأرقام في المدى ده.</p>
+    <div class="card">
+      <canvas id="arScene" width="900" height="450" aria-label="ورقة رسم بياني على مكتب"></canvas>
+      <p class="hint">الشبكة مربعات حقيقية، والأعمدة بتتحسب من بياناتك مش مرسومة بشكل ثابت.</p>
+    </div>
+  </section>
+
+  <section id="arCalc">
+    <h2>الحساب</h2>
+    <p class="lead">الزق أرقامك — سطر لكل رقم أو مفصولة بفواصل. أي حاجة مش رقم بتتجاهل.</p>
+    <div class="card">
+      <textarea id="arData" spellcheck="false">2, 4, 4, 4, 5, 5, 7, 9</textarea>
+      <div class="rowbtns">
+        <button class="btn" id="arRun">احسب وارسم</button>
+        <button class="btn ghost" id="arDemo1">مثال: درجات</button>
+        <button class="btn ghost" id="arDemo2">مثال: أطوال</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="k">عدد القيم</div><div class="v" id="arN">—</div></div>
+        <div class="stat"><div class="k">المتوسط</div><div class="v" id="arMean">—</div></div>
+        <div class="stat"><div class="k">الوسيط</div><div class="v" id="arMedian">—</div></div>
+        <div class="stat"><div class="k">المنوال</div><div class="v" id="arMode">—</div></div>
+        <div class="stat"><div class="k">الانحراف المعياري (عينة)</div><div class="v" id="arSd">—</div></div>
+        <div class="stat"><div class="k">المجموع</div><div class="v" id="arSum">—</div></div>
+        <div class="stat"><div class="k">الأصغر / الأكبر</div><div class="v" id="arMinMax">—</div></div>
+        <div class="stat"><div class="k">المدى</div><div class="v" id="arRange">—</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="arBins">
+    <h2>الخانات</h2>
+    <p class="lead">توزيع البيانات على الخانات اللي في الرسم.</p>
+    <div class="card" style="overflow:auto">
+      <table>
+        <thead><tr><th>المدى</th><th>عدد القيم</th><th>النسبة</th></tr></thead>
+        <tbody id="arBinsBody"></tbody>
+      </table>
+      <div class="empty" id="arBinsEmpty">لسه مفيش بيانات. اضغط "احسب وارسم".</div>
+    </div>
+  </section>
+
+  <section id="arLogWrap">
+    <h2>السجل</h2>
+    <p class="lead">كل حساب بيتسجل بوقته.</p>
+    <div class="card">
+      <ul id="arLog"></ul>
+      <div class="empty" id="arLogEmpty">لسه مفيش حركة.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bot">
+  <div class="wrap">
+    <div><span class="ak">Eng Amer Karim · AK125</span></div>
+    <div class="links">
+      <a href="https://eng-amer-karim.vercel.app/" target="_blank" rel="noopener">eng-amer-karim.vercel.app</a>
+      <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var state = { values: [], stats: null, bins: [], sound: true, log: [], runs: 0 };
+
+  function $(id){ return document.getElementById(id); }
+  function pad2(n){ return (n<10?"0":"")+n; }
+  function clock(){ var d=new Date(); return pad2(d.getHours())+":"+pad2(d.getMinutes())+":"+pad2(d.getSeconds()); }
+  function round(v, d){ var m = Math.pow(10, d===undefined?2:d); return Math.round(v*m)/m; }
+
+  /* ---------- الصوت ---------- */
+  var actx = null;
+  function audio(){
+    if(actx) return actx;
+    try{ var AC = window.AudioContext || window.webkitAudioContext; if(AC) actx = new AC(); }catch(e){ actx = null; }
+    return actx;
+  }
+  function tone(f, dur, type, g0, when){
+    if(!state.sound) return;
+    var ac = audio(); if(!ac) return;
+    try{
+      if(ac.state === "suspended") ac.resume();
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || "sine"; o.frequency.value = f;
+      var t0 = ac.currentTime + (when||0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(g0||0.05, t0+0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t0); o.stop(t0+dur+0.02);
+    }catch(e){}
+  }
+
+  /* ---------- السجل ---------- */
+  function addLog(text){
+    state.log.unshift({ t: clock(), text: text });
+    if(state.log.length > 60) state.log.length = 60;
+    var ul = $("arLog");
+    ul.innerHTML = "";
+    state.log.forEach(function(e){
+      var li = document.createElement("li");
+      var s = document.createElement("span"); s.className = "t"; s.textContent = e.t;
+      var d = document.createElement("span"); d.textContent = e.text;
+      li.appendChild(s); li.appendChild(d); ul.appendChild(li);
+    });
+    $("arLogEmpty").style.display = state.log.length ? "none" : "block";
+  }
+
+  /* ---------- الحساب ---------- */
+  function parseData(text){
+    var parts = String(text).split(/[\s,;]+/);
+    var out = [];
+    parts.forEach(function(p){
+      var v = Number(p.replace(/[^\d.\-]/g, ""));
+      if(p !== "" && isFinite(v)) out.push(v);
+    });
+    return out;
+  }
+  function computeStats(vals){
+    var n = vals.length;
+    if(!n) return null;
+    var sorted = vals.slice().sort(function(a,b){ return a-b; });
+    var sum = vals.reduce(function(a,b){ return a+b; }, 0);
+    var mean = sum/n;
+    var median = n % 2 ? sorted[(n-1)/2] : (sorted[n/2 - 1] + sorted[n/2])/2;
+    var counts = {};
+    vals.forEach(function(v){ counts[v] = (counts[v]||0)+1; });
+    var best = 0, modes = [];
+    Object.keys(counts).forEach(function(k){
+      if(counts[k] > best){ best = counts[k]; }
+    });
+    Object.keys(counts).forEach(function(k){ if(counts[k] === best) modes.push(Number(k)); });
+    var modeText = best <= 1 ? "مفيش منوال" : (modes.length === 1 ? String(modes[0]) : modes.join(" و "));
+    var sq = vals.reduce(function(a,v){ return a + (v-mean)*(v-mean); }, 0);
+    var sdSample = n > 1 ? Math.sqrt(sq/(n-1)) : 0;
+    return {
+      n: n, sum: sum, mean: mean, median: median, modeText: modeText,
+      sd: sdSample, min: sorted[0], max: sorted[n-1], range: sorted[n-1]-sorted[0],
+      sorted: sorted
+    };
+  }
+  function computeBins(vals, count){
+    if(!vals.length) return [];
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    var span = max - min || 1;
+    var k = count || 8;
+    var w = span/k;
+    var bins = [];
+    for(var i=0;i<k;i++){
+      bins.push({ lo: min + i*w, hi: min + (i+1)*w, n: 0 });
+    }
+    vals.forEach(function(v){
+      var idx = Math.min(k-1, Math.floor((v-min)/w));
+      bins[idx].n++;
+    });
+    return bins;
+  }
+
+  /* ---------- المشهد ---------- */
+  var cv = $("arScene");
+  var ctx = cv.getContext("2d");
+  var W = 900, H = 450, DPR = 1;
+
+  function fit(){
+    var rect = cv.getBoundingClientRect();
+    var cssW = Math.max(280, Math.round(rect.width || 900));
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = cssW; H = Math.round(cssW*0.5);
+    cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+    cv.style.height = H + "px";
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.direction = "ltr";
+  }
+  function paperRect(){
+    var pw = W*0.62, ph = H*0.72;
+    return { x: W*0.16, y: H*0.10, w: pw, h: ph };
+  }
+
+  function draw(t){
+    var time = t/1000;
+    // ترابيزة
+    var bg = ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,"#c9a878"); bg.addColorStop(0.6,"#b08a5c"); bg.addColorStop(1,"#8a663c");
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle = "rgba(90,60,30,0.14)"; ctx.lineWidth = 1;
+    for(var y=H*0.05; y<H; y+=H*0.07){
+      ctx.beginPath();
+      for(var x=0;x<=W;x+=W/24){
+        var yy = y + Math.sin((x/W)*3.3 + y*0.05)*H*0.005;
+        if(x===0) ctx.moveTo(x,yy); else ctx.lineTo(x,yy);
+      }
+      ctx.stroke();
+    }
+    // ضوء نهار
+    var lg = ctx.createRadialGradient(W*0.20,-H*0.2,10,W*0.20,-H*0.2,W*1.1);
+    lg.addColorStop(0,"rgba(255,250,225,0.5)"); lg.addColorStop(1,"rgba(255,250,225,0)");
+    ctx.fillStyle = lg; ctx.fillRect(0,0,W,H);
+
+    var pr = paperRect();
+    // ظل الورقة
+    ctx.fillStyle = "rgba(70,50,25,0.25)";
+    ctx.fillRect(pr.x+6, pr.y+8, pr.w, pr.h);
+    // ورق مربعات
+    ctx.fillStyle = "#fffef8";
+    ctx.fillRect(pr.x, pr.y, pr.w, pr.h);
+    ctx.strokeStyle = "rgba(120,160,190,0.35)"; ctx.lineWidth = 1;
+    var grid = W*0.018;
+    for(var gx=pr.x+grid; gx<pr.x+pr.w; gx+=grid){
+      ctx.beginPath(); ctx.moveTo(gx, pr.y); ctx.lineTo(gx, pr.y+pr.h); ctx.stroke();
+    }
+    for(var gy=pr.y+grid; gy<pr.y+pr.h; gy+=grid){
+      ctx.beginPath(); ctx.moveTo(pr.x, gy); ctx.lineTo(pr.x+pr.w, gy); ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba(150,120,80,0.6)"; ctx.lineWidth = 1.2;
+    ctx.strokeRect(pr.x+0.5, pr.y+0.5, pr.w-1, pr.h-1);
+
+    // محاور
+    var ox = pr.x + pr.w*0.10, oy = pr.y + pr.h*0.86;
+    var aw = pr.w*0.82, ah = pr.h*0.66;
+    ctx.strokeStyle = "rgba(38,49,58,0.8)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + aw, oy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox, oy - ah); ctx.stroke();
+
+    // الأعمدة
+    if(state.bins.length){
+      var maxN = Math.max.apply(null, state.bins.map(function(b){ return b.n; }));
+      var bw = aw / state.bins.length;
+      state.bins.forEach(function(b, i){
+        var hgt = maxN ? (b.n/maxN)*ah*0.94 : 0;
+        var bx = ox + i*bw + bw*0.12;
+        var by = oy - hgt;
+        var grad = ctx.createLinearGradient(0, by, 0, oy);
+        grad.addColorStop(0,"#3f88a8"); grad.addColorStop(1,"#2f6f8f");
+        ctx.fillStyle = grad;
+        ctx.fillRect(bx, by, bw*0.76, hgt);
+        ctx.strokeStyle = "rgba(30,70,90,0.65)"; ctx.lineWidth = 1;
+        ctx.strokeRect(bx+0.5, by+0.5, bw*0.76-1, Math.max(0,hgt-1));
+        if(b.n){
+          ctx.fillStyle = "#26313a";
+          ctx.font = "700 " + Math.round(H*0.026) + "px Tahoma, Arial";
+          ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+          ctx.fillText(String(b.n), bx + bw*0.38, by - H*0.008);
+        }
+        // تسمية المدى
+        ctx.fillStyle = "rgba(70,85,95,0.85)";
+        ctx.font = Math.round(H*0.021) + "px Tahoma, Arial";
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.fillText(round(b.lo,1), bx + bw*0.38, oy + H*0.014);
+      });
+      // عنوان
+      ctx.fillStyle = "rgba(38,49,58,0.8)";
+      ctx.font = "700 " + Math.round(H*0.030) + "px Tahoma, Arial";
+      ctx.textAlign = "left"; ctx.textBaseline = "top";
+      ctx.fillText("توزيع البيانات", pr.x + pr.w*0.10, pr.y + pr.h*0.06);
+      if(state.stats){
+        ctx.font = Math.round(H*0.024) + "px Tahoma, Arial";
+        ctx.fillStyle = "rgba(70,85,95,0.9)";
+        ctx.fillText("المتوسط " + round(state.stats.mean,2) + " · الوسيط " + round(state.stats.median,2) + " · عينة " + state.stats.n, pr.x + pr.w*0.10, pr.y + pr.h*0.115);
+      }
+    } else {
+      ctx.fillStyle = "rgba(90,105,115,0.75)";
+      ctx.font = Math.round(H*0.028) + "px Tahoma, Arial";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("اكتب أرقامك واضغط احسب", pr.x + pr.w/2, pr.y + pr.h*0.45);
+    }
+
+    // مسطرة
+    ctx.save();
+    ctx.translate(W*0.86, H*0.30); ctx.rotate(0.08);
+    ctx.fillStyle = "rgba(238,228,190,0.95)";
+    ctx.fillRect(-W*0.035, -H*0.22, W*0.07, H*0.44);
+    ctx.strokeStyle = "rgba(120,95,55,0.6)"; ctx.lineWidth = 1;
+    ctx.strokeRect(-W*0.035, -H*0.22, W*0.07, H*0.44);
+    for(var tk=0; tk<12; tk++){
+      var ty = -H*0.20 + tk*H*0.036;
+      ctx.beginPath(); ctx.moveTo(-W*0.035, ty); ctx.lineTo(-W*0.035 + (tk%5===0?W*0.026:W*0.016), ty); ctx.stroke();
+    }
+    ctx.restore();
+    // قلم
+    ctx.save();
+    ctx.translate(W*0.90, H*0.78); ctx.rotate(-0.32);
+    ctx.fillStyle = "#c9622f";
+    ctx.fillRect(-W*0.006, -H*0.20, W*0.012, H*0.20);
+    ctx.fillStyle = "#f2e3c8";
+    ctx.beginPath(); ctx.moveTo(-W*0.006,-H*0.20); ctx.lineTo(0,-H*0.235); ctx.lineTo(W*0.006,-H*0.20); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    // آلة حاسبة
+    ctx.save();
+    ctx.translate(W*0.90, H*0.90); ctx.rotate(0.10);
+    ctx.fillStyle = "#3a4650";
+    ctx.fillRect(-W*0.055, -H*0.075, W*0.11, H*0.15);
+    ctx.fillStyle = "#9fb4a8";
+    ctx.fillRect(-W*0.045, -H*0.062, W*0.09, H*0.035);
+    ctx.fillStyle = "#5c6a72";
+    for(var r=0;r<3;r++){
+      for(var c2=0;c2<4;c2++){
+        ctx.fillRect(-W*0.045 + c2*W*0.023, -H*0.014 + r*H*0.022, W*0.016, H*0.014);
+      }
+    }
+    ctx.restore();
+  }
+
+  function loop(t){
+    try{ draw(t); }catch(e){}
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------- الواجهة ---------- */
+  function renderBins(){
+    var body = $("arBinsBody");
+    body.innerHTML = "";
+    var total = state.stats ? state.stats.n : 0;
+    state.bins.forEach(function(b){
+      var tr = document.createElement("tr");
+      var pct = total ? Math.round(b.n/total*100) : 0;
+      tr.innerHTML = "<td class='num'>"+round(b.lo,2)+" – "+round(b.hi,2)+"</td><td class='num'>"+b.n+"</td><td class='num'>"+pct+"%</td>";
+      body.appendChild(tr);
+    });
+    $("arBinsEmpty").style.display = state.bins.length ? "none" : "block";
+  }
+
+  function run(){
+    var vals = parseData($("arData").value);
+    if(vals.length < 2){
+      addLog("محتاج رقمين على الأقل — الأرقام اللي لقيتها: " + vals.length);
+      return;
+    }
+    state.values = vals;
+    state.stats = computeStats(vals);
+    state.bins = computeBins(vals, 8);
+    state.runs++;
+    var s = state.stats;
+    $("arN").textContent = String(s.n);
+    $("arMean").textContent = round(s.mean, 2).toString();
+    $("arMedian").textContent = round(s.median, 2).toString();
+    $("arMode").textContent = s.modeText;
+    $("arSd").textContent = round(s.sd, 2).toString();
+    $("arSum").textContent = String(round(s.sum, 2));
+    $("arMinMax").textContent = round(s.min,2) + " / " + round(s.max,2);
+    $("arRange").textContent = String(round(s.range, 2));
+    renderBins();
+    addLog("حسبت " + s.n + " قيمة — المتوسط " + round(s.mean,2) + "، الوسيط " + round(s.median,2) + "، الانحراف " + round(s.sd,2));
+    tone(560, 0.09, "sine", 0.05);
+    tone(760, 0.11, "sine", 0.04, 0.08);
+  }
+
+  $("arRun").addEventListener("click", run);
+  $("arDemo1").addEventListener("click", function(){
+    $("arData").value = "12, 15, 15, 18, 19, 20, 20, 20, 22, 25, 27, 30";
+    run();
+    addLog("حمّلت مثال الدرجات");
+  });
+  $("arDemo2").addEventListener("click", function(){
+    $("arData").value = "168, 172, 175, 175, 178, 180, 182, 185, 190";
+    run();
+    addLog("حمّلت مثال الأطوال");
+  });
+  $("arSnd").addEventListener("click", function(){
+    state.sound = !state.sound;
+    this.setAttribute("aria-pressed", state.sound ? "true" : "false");
+    this.textContent = state.sound ? "الصوت: شغّال" : "الصوت: مقفول";
+    if(state.sound) tone(600, 0.1, "sine", 0.05);
+    addLog(state.sound ? "شغّلت الصوت" : "قفلت الصوت");
+  });
+  window.addEventListener("resize", function(){ try{ fit(); }catch(e){} });
+  window.addEventListener("error", function(ev){ addLog("خطأ في الصفحة: " + (ev.message || "غير معروف")); });
+
+  fit();
+  run();
+  addLog("فتحت الصفحة — حسبت المثال الافتراضي");
+  requestAnimationFrame(loop);
+
+  window.__arqam = {
+    state: state,
+    run: function(text){ if(text !== undefined) $("arData").value = text; run(); return state.stats; },
+    bins: function(){ return state.bins.slice(); },
+    parse: function(t){ return parseData(t); },
+    scene: function(){ return { w: W, h: H }; }
+  };
+})();
+</script>
+</body>
+</html>
